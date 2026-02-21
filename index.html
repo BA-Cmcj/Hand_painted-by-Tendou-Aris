@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>~图片展示~</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .tab-bar {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .tab-btn {
+            background-color: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            margin: 0 10px;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .tab-btn:hover {
+            background-color: #764ba2;
+        }
+        .tab-btn.active {
+            background-color: #764ba2;
+            box-shadow: 0 0 10px rgba(118, 75, 162, 0.5);
+        }
+
+        .gallery-container {
+            display: block;
+        }
+        .hidden {
+            display: none;
+        }
+
+        #overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-out;
+            z-index: 9999;
+        }
+        #overlay img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="tab-bar">
+        <button class="tab-btn active" id="btn-3-4">3:4 画集</button>
+        <button class="tab-btn" id="btn-9-16">9:16 画集</button>
+    </div>
+
+    <div id="gallery-3-4" class="gallery-container">
+        <h1 style="text-align: center; font-size: 24px; color: #333; background-color: rgba(255, 255, 255, 0.7); padding: 10px;">Hand_painted by Takanashi Aris</h1>
+        <div class="gallery">
+            <figure><img src="images/983AB1635269704A7038082F12437522.jpg" alt="Fox小队(2025.7.26)"><figcaption>Fox小队(2025.7.26)</figcaption></figure>
+            <figure><img src="images/6328CA425895A8946FC219B65D25D19B.jpg" alt="长门号战列舰"><figcaption>长门号战列舰（2025.7.28）</figcaption></figure>
+            <figure><img src="images/A1D32583B08E5838839DD17F24E9395B.jpg" alt="天童爱丽丝(2025.7.30)"><figcaption>天童爱丽丝(2025.7.30)</figcaption></figure>
+            <figure><img src="images/487EA06CAFB8580DCCCF508250F4BB52.jpg" alt="柚子＆爱丽丝(2025.7.31)"><figcaption>柚子＆爱丽丝（2025.7.31）</figcaption></figure>
+            <figure><img src="images/76ED1DBC50AD8D89A5D82A2DBFC2DDDA.jpg" alt="俾斯麦号战列舰(2025.8.30)"><figcaption>俾斯麦号战列舰（2025.8.31）</figcaption></figure>
+            <figure><img src="images/2F429E7DF7945203AF7DF1DD469C5F7C.jpg" alt="小鸟游星野1(2025.8.30)"><figcaption>小鸟游星野1(2025.8.30)</figcaption></figure>
+            <figure><img src="images/F988DF5E0B95442D18424B913768BFA3.jpg" alt="小鸟游星野2(2025.9.17)"><figcaption>小鸟游星野2（2025.9.17）</figcaption></figure>
+            <figure><img src="images/DAF9A4C3FCE9C38936073E3B783BFF7C.jpg" alt="T62—A型坦克(2025.10.30)"><figcaption>T62—A型坦克(2025.10.30)</figcaption></figure>
+            <figure><img src="images/9CEC6F5ED5D6BD5E864298CF5BB8C56A.jpg" alt="M103式坦克(2025.10.30)"><figcaption>M103式坦克(2025.10.30)</figcaption></figure>
+            <figure><img src="images/742A4F48725A652D2D0D45BCA2EF8701.jpg" alt="阿洛娜＆普拉娜(2025.11.1)"><figcaption>阿洛娜＆普拉娜(2025.11.1)</figcaption></figure>
+            <figure><img src="images/38E848758A44D60E102DC97CA78875FD.jpg" alt="爱丽丝＆柚子(2025.11.18)"><figcaption>爱丽丝＆柚子(2025.11.18)</figcaption></figure>
+            <figure><img src="images/E9DA60F812975345A9E671B3A05F02DE.jpg" alt="米娜桑 at UGD(2026.1.1)"><figcaption>米娜桑 at UGD(2026.1.1)</figcaption></figure>
+            <figure><img src="images/45D6D656449EDCF8022C8D801316B9BC.jpg" alt="KEI(2026.1.31)"><figcaption>KEI(2026.1.31)</figcaption></figure>
+        </div>
+    </div>
+
+    <div id="gallery-9-16" class="gallery-container hidden">
+        <h1 style="text-align: center; font-size: 24px; color: #333; background-color: rgba(255, 255, 255, 0.7); padding: 10px;">Hand_painted by Takanashi Aris</h1>
+        <div class="gallery">
+            <figure><img src="images/85A353FF86FD521358AA78878DDC5D3C.jpg" alt="音葵1(2025.7.22)"><figcaption>音葵1(2025.7.22)</figcaption></figure>
+            <figure><img src="images/DF8B4D11AAD601F871C1086A2E3B9132.jpg" alt="音葵2(2025.7.22)"><figcaption>音葵2(2025.7.22)</figcaption></figure>
+            <figure><img src="images/3123FA0B6FA176FA54BB70C88DDDF320.jpg" alt="枣伊吕波(2025.7.26)"><figcaption>枣伊吕波(2025.7.26)</figcaption></figure>
+            <figure><img src="images/942AD38C300C5E545E02AD68AA9A5A7B.jpg" alt="胡桃(2025.7.22)"><figcaption>胡桃(2025.7.22)</figcaption></figure>
+            <figure><img src="images/3485C3AD20E4F68AEAE4D63990B57071.jpg" alt="丹花伊吹(2025.7.22)"><figcaption>丹花伊吹(2025.7.22)</figcaption></figure>
+            <figure><img src="images/F60E7661A0CCB55DAD0B51FAE1D0BF0E.jpg" alt="砂狼白子(2025.7.29)"><figcaption>砂狼白子(2025.7.29)</figcaption></figure>
+            <figure><img src="images/9D42ACE1A2472918195E968362F84432.jpg" alt="白洲梓(2025.8.12)"><figcaption>白洲梓(2025.8.12)</figcaption></figure>
+            <figure><img src="images/F570150ADCE2F0E41A0372C56EFDEC8E.jpg" alt="才羽绿(2025.7.31)"><figcaption>才羽绿(2025.7.31)</figcaption></figure>
+            <figure><img src="images/366BE0F50B1B1D1DF110E6CEC0F7A827.jpg" alt="天童爱丽丝1(2025.7.31)"><figcaption>天童爱丽丝1(2025.7.31)</figcaption></figure>
+            <figure><img src="images/AB417CE21A240745D9194AD63A23BE0C.jpg" alt="天童爱丽丝2(2025.7.31)"><figcaption>天童爱丽丝2(2025.7.31)</figcaption></figure>
+            <figure><img src="images/BAF4DE11CAC258B25CFA11AE7C1F8D7F.jpg" alt="芹娜(2025.10.15)"><figcaption>芹娜(2025.10.15)</figcaption></figure>
+            <figure><img src="images/1D1D1B945C7FDA9042B2DB3BCFEEEA8D.jpg" alt="音葵3(2025.12.5)"><figcaption>音葵3(2025.12.5)</figcaption></figure>
+        </div>
+    </div>
+
+    <footer style="text-align: center; margin: 20px 0; color: #ccc; font-size: 14px;">
+        初始源码提供：FANGLS. 小优化：~是嗯啊~
+    </footer>
+
+    <div id="overlay">
+        <img id="overlayImg" src="" alt="preview">
+    </div>
+
+    <script>
+        const btn3_4 = document.getElementById('btn-3-4');
+        const btn9_16 = document.getElementById('btn-9-16');
+        const gallery3_4 = document.getElementById('gallery-3-4');
+        const gallery9_16 = document.getElementById('gallery-9-16');
+
+        btn3_4.addEventListener('click', function() {
+            gallery3_4.classList.remove('hidden');
+            gallery9_16.classList.add('hidden');
+            btn3_4.classList.add('active');
+            btn9_16.classList.remove('active');
+        });
+
+        btn9_16.addEventListener('click', function() {
+            gallery9_16.classList.remove('hidden');
+            gallery3_4.classList.add('hidden');
+            btn9_16.classList.add('active');
+            btn3_4.classList.remove('active');
+        });
+
+        document.querySelectorAll('img').forEach(img => {
+            img.style.cursor = 'zoom-in';
+            img.addEventListener('click', function() {
+                document.getElementById('overlayImg').src = this.src;
+                document.getElementById('overlay').style.display = 'flex';
+            });
+        });
+        document.getElementById('overlay').addEventListener('click', function() {
+            this.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
